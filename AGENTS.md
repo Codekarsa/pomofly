@@ -3,7 +3,7 @@
 ## Project: Pomofly
 Pomodoro timer app with task management. Built with Next.js 14, Firebase, shadcn/ui.
 
-**See [CLAUDE.md](./CLAUDE.md) for detailed documentation.**
+**See [CLAUDE.md](./CLAUDE.md) for the stack, commands, code conventions, and working rules.**
 
 ## Quick Start
 ```bash
@@ -12,32 +12,14 @@ yarn build        # Build
 yarn test         # Tests
 ```
 
----
+## Where work is tracked
+Tasks and the project brief live in Notion (Personal OS). See the Task Tracking section in CLAUDE.md. GitHub issues are not used to track or hand off work.
 
-Tasks and the project brief live in Notion (Personal OS). See the Task Tracking section in [CLAUDE.md](./CLAUDE.md).
+## Finishing a session
 
-## Landing the Plane (Session Completion)
-
-**When ending a work session**, you MUST complete ALL steps below. Work is NOT complete until `git push` succeeds.
-
-**MANDATORY WORKFLOW:**
-
-1. **File issues for remaining work** - Create issues for anything that needs follow-up
-2. **Run quality gates** (if code changed) - Tests, linters, builds
-3. **Update issue status** - Close finished work, update in-progress items
-4. **PUSH TO REMOTE** - This is MANDATORY:
-   ```bash
-   git pull --rebase
-   git push
-   git status  # MUST show "up to date with origin"
-   ```
-5. **Clean up** - Clear stashes, prune remote branches
-6. **Verify** - All changes committed AND pushed
-7. **Hand off** - Provide context for next session
-
-**CRITICAL RULES:**
-- Work is NOT complete until `git push` succeeds
-- NEVER stop before pushing - that leaves work stranded locally
-- NEVER say "ready to push when you are" - YOU must push
-- If push fails, resolve and retry until it succeeds
-
+1. Run the quality gates if code changed: `yarn lint` and `yarn test`.
+2. Commit on your task branch and push it. Never commit or push to `main`.
+3. Open a pull request against `main`, or update the existing one. Do not merge it: a merge to `main` deploys to production, and Arief approves every merge.
+4. Write the handoff on the Notion task: what was done, the PR link, test results, and open questions.
+5. Leave nothing stranded locally. Work that is not pushed and linked from the task does not exist for the next role.
+6. Stop any dev server or test process you started.

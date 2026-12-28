@@ -79,6 +79,32 @@ const q = query(collection(db, "tasks"), where("userId", "==", user.uid));
 - Track analytics events for user actions
 - Client components: add `'use client'` directive
 
+## Working Rules
+
+### Structure
+- Keep the current layout: `src/app`, `src/components`, `src/hooks`, `src/lib`. Do not reorganize into feature folders.
+
+### Code quality
+- No `any` types and no `@ts-ignore` without a comment that says why.
+- Handle errors explicitly. No empty or silent `catch` blocks.
+- No leftover `console.log`, `TODO`, or commented-out code in a PR.
+- Comment only non-obvious logic: the why, not the what.
+
+### UI
+- Use the existing shadcn/ui components and Tailwind tokens. Do not add new colors, spacing, or typography.
+- Every data view handles loading (Skeleton, not a spinner), empty, and error states.
+
+### Branches and pull requests
+- Branch from the latest `main`: `feat/<short-description>`, `fix/<short-description>`, or `chore/<short-description>`.
+- Never commit or push to `main`, and never merge. A merge to `main` deploys Hosting and Firestore rules to production. A pull request gets a Firebase preview deploy.
+- PR body: What, How to test, Screenshots (for UI changes), and a link to the Notion task. A follow-up PR also links the PR it builds on.
+- Keep the change as small as the task.
+
+### Testing
+- `yarn test` and `yarn lint` must pass before a PR is opened.
+- Add or update Jest tests for the behavior the task changes.
+- Playwright is not installed. Add an end-to-end test only when the task asks for one. QA does not run E2E by default.
+
 ## Environment Variables
 ```env
 NEXT_PUBLIC_FIREBASE_API_KEY=
