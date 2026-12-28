@@ -34,5 +34,5 @@ Pomofly is a Pomodoro timer app with task management.
 - `src/lib/firebase.ts` - Firebase config
 - `src/components/PomodoroTimer.tsx` - Main timer
 
-## Issue Tracking
-Uses Beads (bd CLI). Run `bd ready` for available work.
+## Task Tracking
+Tasks and the project brief live in Notion (Personal OS). See CLAUDE.md.

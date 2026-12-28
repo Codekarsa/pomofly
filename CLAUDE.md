@@ -17,8 +17,6 @@ yarn dev          # Start dev server (localhost:3000)
 yarn build        # Production build (static export to /out)
 yarn test         # Run tests
 yarn lint         # ESLint
-yarn beads        # Show Beads issues
-yarn beads:push   # Sync issues to GitHub
 ```
 
 ## Project Structure
@@ -92,14 +90,10 @@ NEXT_PUBLIC_FIREBASE_APP_ID=
 CLAUDE_API_KEY=
 ```
 
-## Issue Tracking (Beads)
-```bash
-bd list                    # View issues
-bd create "title"          # Create issue
-bd update <id> --status in_progress
-bd close <id>              # Complete
-bd sync                    # Sync with git
-```
+## Task Tracking
+Tasks and the project brief live in Notion (Personal OS), not in this repo.
+- Project brief: https://app.notion.com/p/444f77daeb64815f958fc7023095f9a9
+- Work only on a task from the Personal OS Tasks database, and write the handoff on that task.
 
 ## Testing
 ```bash

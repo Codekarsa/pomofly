@@ -10,22 +10,11 @@ Pomodoro timer app with task management. Built with Next.js 14, Firebase, shadcn
 yarn dev          # Dev server
 yarn build        # Build
 yarn test         # Tests
-bd ready          # Find work
 ```
 
 ---
 
-This project uses **bd** (beads) for issue tracking. Run `bd onboard` to get started.
-
-## Quick Reference
-
-```bash
-bd ready              # Find available work
-bd show <id>          # View issue details
-bd update <id> --status in_progress  # Claim work
-bd close <id>         # Complete work
-bd sync               # Sync with git
-```
+Tasks and the project brief live in Notion (Personal OS). See the Task Tracking section in [CLAUDE.md](./CLAUDE.md).
 
 ## Landing the Plane (Session Completion)
 
@@ -39,7 +28,6 @@ bd sync               # Sync with git
 4. **PUSH TO REMOTE** - This is MANDATORY:
    ```bash
    git pull --rebase
-   bd sync
    git push
    git status  # MUST show "up to date with origin"
    ```
