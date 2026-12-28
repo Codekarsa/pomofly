@@ -97,12 +97,12 @@ const q = query(collection(db, "tasks"), where("userId", "==", user.uid));
 
 ### Branches and pull requests
 - Branch from the latest `main`: `feat/<short-description>`, `fix/<short-description>`, or `chore/<short-description>`.
-- Never commit or push to `main`, and never merge. Cloudflare Pages builds every push: a merge to `main` deploys to production, and a pull request gets a preview URL. The Firebase workflow is left over from the old hosting and currently fails.
+- Never commit or push to `main`, and never merge. Cloudflare Pages builds every push: a merge to `main` deploys to production, and a pull request gets a preview URL. Firestore rules and indexes are not deployed automatically: after a change to `firestore.rules` or `firestore.indexes.json` is merged, Arief deploys them.
 - PR body: What, How to test, Screenshots (for UI changes), and a link to the Notion task. A follow-up PR also links the PR it builds on.
 - Keep the change as small as the task.
 
 ### Testing
-- `yarn test` and `yarn lint` must pass before a PR is opened.
+- `yarn test`, `yarn lint`, and `yarn build` must pass before a PR is opened.
 - Add or update Jest tests for the behavior the task changes.
 - Playwright is not installed. Add an end-to-end test only when the task asks for one. QA does not run E2E by default.
 

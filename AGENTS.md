@@ -17,7 +17,7 @@ Tasks and the project brief live in Notion (Personal OS). See the Task Tracking 
 
 ## Finishing a session
 
-1. Run the quality gates if code changed: `yarn lint` and `yarn test`.
+1. Run the quality gates if code changed: `yarn lint`, `yarn test`, and `yarn build`.
 2. Commit on your task branch and push it. Never commit or push to `main`.
 3. Open a pull request against `main`, or update the existing one. Do not merge it: a merge to `main` deploys to production, and Arief approves every merge.
 4. Write the handoff on the Notion task: what was done, the PR link, test results, and open questions.
