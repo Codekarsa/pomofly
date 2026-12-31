@@ -21,7 +21,7 @@ const nextConfig = {
     CUSTOM_KEY: process.env.CUSTOM_KEY,
   },
   
-  // Static response headers are configured in firebase.json, not a Next server.
+  // Static response headers are configured in public/_headers, not a Next server.
   
   // Enable more aggressive code splitting
   webpack: (config, { isServer }) => {
